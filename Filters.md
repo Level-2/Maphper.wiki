@@ -57,3 +57,9 @@ This will count the total number of blogs in the table. You can also count filte
 //Count the number of blogs in category 3
 echo count($blogs->filter(['categoryId' => 3]);
 ```
+
+# Helpful Notes
+If you want to filter for a single value you can use the following code (#28)
+```php
+$mapper->filter(['field' => 'value')->limit(1)->item(0);
+```
