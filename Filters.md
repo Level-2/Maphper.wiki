@@ -57,6 +57,8 @@ This will count the total number of blogs in the table. You can also count filte
 //Count the number of blogs in category 3
 echo count($blogs->filter(['categoryId' => 3]);
 ```
+## Offset
+You can also use the `offset` function for things like pagination when you need to access an offset of results
 
 # Helpful Notes
 If you want to filter for a single value you can use the following code (#28)
