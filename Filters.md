@@ -1,5 +1,4 @@
-Filters
--------
+# Filters
 
 Maphper supports filtering the data:
 
@@ -65,3 +64,41 @@ If you want to filter for a single value you can use the following code (#28)
 ```php
 $mapper->filter(['field' => 'value')->limit(1)->item(0);
 ```
+
+## Building advanced queries
+Following data is from #6
+
+You can chain any query you like. Imagine a mapper for a table of products. To search for all products with a price between 50.00 and 99.00 OR on sale:
+
+``` php
+use \Maphper\Maphper::FIND_OR;
+use \Maphper\Maphper::FIND_AND;
+use \Maphper\Maphper::FIND_LESS;
+use \Maphper\Maphper::FIND_GREATER;
+
+$products->filter([
+    FIND_OR => [
+        FIND_AND => [
+            FIND_GREATER => [
+                'price' => 50
+            ],
+            FIND_LESS => [
+                'price' => 100
+            ]           
+        ],
+        'onSale' = 1
+    ]   
+]);
+```
+
+Which will generate the query `SELECT * FROM products WHERE (price > 50 AND price < 100) OR onSale=1`
+
+## IN() queries
+
+Any value can take an array to find more than one record
+
+```
+$products->filter(['categoryId' => [1, 4, 6, 8]);
+```
+
+Which will generate `SELECT * FROM products WHERE categoryID IN(1, 4, 6, 8)`
