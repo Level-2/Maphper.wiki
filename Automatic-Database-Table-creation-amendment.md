@@ -5,7 +5,8 @@ Maphper can be instructed to automatically construct database tables. This is do
 
 ```php
 $pdo = new PDO('mysql:dbname=maphpertest;host=127.0.0.1', 'username', 'password');
-$blogs = new \Maphper\DataSource\Database($pdo, 'blogs', 'id', ['editmode' => true]);
+$blogSource = new \Maphper\DataSource\Database($pdo, 'blogs', 'id', ['editmode' => true]);
+$blogs = new \Maphper\Maphper($blogSource); 
 ```
 
 n.b. `'editmode => true`' is shorthand for \Maphper\DataSoruce\Database::EDIT_STRUCTURE | \Maphper\DataSoruce\Database::EDIT_INDEX | \Maphper\DataSoruce\Database::EDIT_OPTIMISE;
